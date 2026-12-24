@@ -16,7 +16,7 @@ h2{font-size:19px;margin:18px 0 5px}#view>small{display:block;margin:0 0 12px}se
 dialog{border:none;padding:24px;color:inherit;border-radius:25px;background:#fffaf3;width:min(92vw,420px);max-height:90svh}dialog::backdrop{background:#201c495c;backdrop-filter:blur(5px)}dialog h2{margin:0}dialog p{margin:14px 0;white-space:pre-line}dialog input,dialog select{width:100%;margin-top:9px}#toast{position:fixed;top:24px;left:50%;transform:translateX(-50%);padding:12px 19px;border-radius:18px;background:#38385e;color:white;z-index:8;text-align:center;pointer-events:none}
 .star{position:absolute;pointer-events:none;animation:twinkle 3s ease infinite alternate}@keyframes twinkle{to{opacity:.25;transform:scale(.6)}}#space.play #tag{background:#50399e;left:50%;transform:translateX(-50%);width:max-content;top:14%}
 @media(max-width:830px){main{display:block}#space{height:56svh;min-height:355px;position:relative}header{padding:12px 14px}header h1{font-size:19px}header small{font-size:8px}header button{font-size:12px;padding:8px}#tag{top:70px;left:10px;font-size:11px;padding:6px 10px}#speech{font-size:12px;padding:9px 13px;bottom:26px}#tools{bottom:66px;right:10px;gap:5px}#tools button{width:32px;height:32px;font-size:16px}#tip{font-size:10px;bottom:4px}aside{min-height:0}#stats{margin:12px 0}.stat{padding:8px 12px}.stat b{font-size:19px}#day{margin-bottom:10px}}
-</style></head><body><main>
+nav button:last-child{order:-1}.letter{background:linear-gradient(115deg,#ffe5dc,#fff3d5);color:#804951;border-radius:20px;padding:18px;margin:16px 0;line-height:1.8;overflow-wrap:anywhere}.chip{margin:6px}textarea{width:100%;height:100px;padding:14px;border:1px solid #dac8ec;border-radius:14px;font:inherit}dialog{max-height:90dvh;overflow:auto}#body .full{margin-top:9px}</style></head><body><main>
 <div id="space"><canvas id="sky" aria-label="可旋转的仓鼠星球"></canvas>
 <header><div><h1>一颗小公司</h1><small>TINY PLANET  /  LIFE INC.</small></div><div><button id="night">☾ 夜景</button> <button id="photo">▣ 明信片</button></div></header>
 <div class="glass" id="tag"></div><div id="tools"><button id="plus" title="放大">＋</button><button id="minus" title="缩小">−</button><button id="home" title="回到正面">⌂</button><button id="spin" title="环游星球">↻</button></div>
@@ -24,4 +24,5 @@ dialog{border:none;padding:24px;color:inherit;border-radius:25px;background:#fff
 <aside><div class="row"><div><small id="date"></small><div class="logo" id="name"></div></div><div class="coin" id="cash"></div></div>
 <div id="stats"></div><div id="day"></div><nav id="nav"></nav><div id="view"></div><footer><span id="save">仅保存在本机浏览器</span><div><button id="guide">玩法</button> <button id="settings">公司设置</button></div></footer></aside></main>
 <dialog id="pop"><div class="row"><h2 id="pt"></h2><button id="close">✕</button></div><div id="body"></div></dialog><div id="toast" role="status" hidden></div>
-<script src="three.min.js"></script><script src="game.js"></script><script src="world.js"></script></body></html>
+<script src="three.min.js"></script><script src="game.js"></script><script src="care.js"></script><script src="world.js"></script></body></html>
+

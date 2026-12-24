@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id), key='tinyLifeInc.v1', clamp=x=>Math.max(0,Math.min(100,x)),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const fresh=()=>({name:'糯米人生有限公司',day:1,coins:85,power:76,joy:82,skill:12,build:[1,0,0,0,0,0],night:false,theme:0,done:[],quests:[],played:false,stars:0,best:0,orders:0,earned:0,spent:0,history:[],stamps:[],hat:0})
-let s=fresh(),page=0,toastTimer,tipTimer,locked=false
+let s=fresh(),page=4,toastTimer,tipTimer,locked=false
 try{s=JSON.parse(localStorage.getItem(key))||s}catch{}
 let mine=s;const code=location.hash.match(/^#tour=([0-2])([0-2])([1-3][0-3]{5})([01])$/);if(code){s=fresh();s.theme=+code[1];s.hat=+code[2];s.build=[...code[3]].map(Number);s.night=!!+code[4];s.name='来访星球'}
 let world=()=>{},photo=()=>{},play=()=>{}
@@ -26,13 +26,13 @@ save();$('name').textContent=s.name;$('date').textContent='营业第 '+s.day+' �
 $('space').classList.toggle('dark',s.night);$('night').textContent=s.night?'☀ 白昼':'☾ 夜景'
 $('stats').innerHTML=[['⚡ 体力',s.power,'#ffedcd','#eea54b'],['♥ 心情',s.joy,'#ffe0e4','#e7788f'],['✦ 研发',s.skill,'#e1dcff','#8e79db']].map(([a,n,c,f])=>'<div class="stat" style="background:'+c+'">'+a+'<b>'+n+'</b><div class="track"><div style="width:'+n+'%;background:'+f+'"></div></div></div>').join('')
 $('day').innerHTML='<div class="row"><div><b>今日净收入　'+(s.earned-s.spent>=0?'+':'')+(s.earned-s.spent)+'</b><br><small>已做 '+s.done.length+' 件小事 · 交付 '+s.orders+' 单</small></div>'+btn('下班结算','settle()','yellow',locked)+'</div>'
-$('nav').innerHTML=['日常','订单','建设','星际'].map((v,i)=>btn(v,'goPage('+i+')',i===page?'on':'')).join('')
+$('nav').innerHTML=['日常','订单','建设','星际','照顾我'].map((v,i)=>btn(v,'goPage('+i+')',i===page?'on':'')).join('')
 let h=''
 if(page===0){h='<h2>今天，做点什么？</h2><small>现实中完成后打卡，每件事每个营业日限一次。</small>'+tasks().map(([i,n,p,j,k,m],a)=>card(i,esc(n),'体力 '+(p>0?'+':'')+p+' · 心情 +'+j+(k?' · 研发 +'+(k+s.build[3]*3):'')+' · '+m+' 币',btn(s.done.includes(a)?'已完成':'打卡','finish('+a+')','',s.done.includes(a)||s.power+p<0||locked))).join('')+btn('＋ 添加自己的小事','custom()','dashed full',s.quests.length>=5||locked)+btn('✦ 测测你的本命星球','quiz()','full',locked)}
 if(page===1)h='<h2>星际订单局</h2><small>接单即交付，消耗体力和心情。研发等级永久保留。</small>'+orders.map(([i,n,k,p,j,m],a)=>card(i,n,'体力 −'+p+' · 心情 −'+j+' · 赚 '+profit(m)+' 币',btn(k>s.skill?'研发 '+k:s.power<p||s.joy<j?'需休息':'接单','deal('+a+')','',locked||s.skill<k||s.power<p||s.joy<j))).join('')+btn('花 15 币请糯米喝茶 · 体力 +12 心情 +15','tea()','full',s.coins<15||locked||s.power+s.joy===200)
 if(page===2)h='<h2>星球施工队</h2><small>每次建设都会改变星球。所有建筑均可升至三级。</small>'+buildings.map(([i,n,d,c],a)=>card(i,n+' · '+(s.build[a]?'Lv.'+s.build[a]:'未建'),d,btn(s.build[a]===3?'满级':price(a)+' 币','buy('+a+')','',s.build[a]===3||s.coins<price(a)||locked))).join('')
 if(page===3)h=btn('↗ 邀朋友来星球做客','sharePlanet()','full',locked)+'<h2>星星收集站</h2><small>12 秒内点击金星，每天一次。每颗 4 币，最多 12 颗。</small>'+btn(locked?'捕捉中…':s.played?'今天已挑战 · 最佳 '+s.best+' 颗':'✦  开始捕星','play()','purple full',locked||s.played)+card('🪐','星球配色 · '+themes[s.theme],'切换风格，不消耗金币',btn('换色','stylePlanet()','',locked))+card('🧢','糯米的衣柜','轮换领结、花冠和皇冠',btn('换装','outfit()','',locked))+'<h2>成就 '+badges.filter(x=>x[1]()).length+' / '+badges.length+'</h2>'+badges.map(([n,ok],i)=>card(ok()?'🏅':'◌',n,['交付一单','同日完成学习和休息','单轮捕获 5 颗星','建齐六种建筑','进入第 8 天','心情达到 100','所有建筑达三级'][i],ok()?'已达成':'')).join('')+btn('查看历次经营报表','reports()','full')
-$('view').innerHTML=h;if(!locked)$('tag').textContent='✦  '+themes[s.theme]+'　·　'+s.build.filter(Boolean).length+' / 6 建筑'
+if(page===4)h=careView();$('view').innerHTML=h;if(!locked)$('tag').textContent='✦  '+themes[s.theme]+'　·　'+s.build.filter(Boolean).length+' / 6 建筑'
 if(code){$('save').textContent='访客试玩，操作不会写入存档';$('settings').textContent='回我的星球';$('speech').textContent='欢迎来访！可以随意试玩，不会影响主人。'}world()
 }
 function finish(a){if(locked||s.done.includes(a))return;let [,n,p,j,k,m]=tasks()[a];if(s.power+p<0)return;s.done.push(a);update(m,p,j,k?k+3*s.build[3]:0);if(s.done.includes(0)&&s.done.includes(3)&&!s.stamps.includes('balance'))s.stamps.push('balance');render();say('糯米：收到！这笔工资发给你。');toast('打卡成功　+'+m+' 星币')}
@@ -51,7 +51,7 @@ function reports(){modal('最近 30 天','<p>'+(s.history.join('\n')||'第一次
 $('guide').onclick=()=>modal('老板上岗指南','<p>① 拖动小星球环游，点击糯米或建筑。金星可收集，日常最多 3 颗。\n\n② 完成现实小事后打卡，或直接去订单局赚星币。升级总部提高收入，造咖啡馆恢复心情。\n\n③ 在星际页挑战 12 秒捕星，换装或收集成就。下班时决定突发事件的结局。\n\n④ 每个营业日由你结束，与真实日期无关。目标是建齐六种建筑并拿到七枚勋章。星币仅供游戏使用。\n\n进度保存在此浏览器，清除网站数据会重置。</p>')
 $('settings').onclick=()=>{if(code){location.replace(location.href.split('#')[0]);location.reload();return}modal('公司设置','<input id="rename" maxlength="16">'+btn('保存名称','rename()')+btn('查看营业历史','reports()','full')+btn('重新创业','resetGame()','full'));$('rename').value=s.name}
 function rename(){s.name=$('rename').value.trim()||s.name;render();closePop()}
-function resetGame(){if(locked)return;if(confirm('确认清空本机全部公司进度？')){s=fresh();stars.forEach(m=>m.visible=true);page=0;closePop();render();mood();$('home').click()}}
+function resetGame(){if(locked)return;if(confirm('确认清空本机全部公司进度？')){s=fresh();stars.forEach(m=>m.visible=true);page=4;closePop();render();mood();$('home').click()}}
 $('night').onclick=()=>{s.night=!s.night;render();mood()}
 $('photo').onclick=()=>photo()
 
@@ -62,3 +62,5 @@ modal('星球性格测试','<form id="quiz"><p>空闲的一小时，你想做什
 $('quiz').onsubmit=e=>{e.preventDefault();let a=e.target;s.theme=a[0].selectedIndex;s.hat=a[1].selectedIndex;s.night=!!a[2].selectedIndex;render();closePop();$('home').click();$('space').scrollIntoView();say(['自然派','甜心派','观星派'][s.theme]+' · '+themes[s.theme]+'，糯米已换好工服！')}}
 function sharePlanet(){modal('星际邀请函','<p>朋友能看到配色、装扮、昼夜与建筑，并在副本里试玩。不会分享你的公司名、打卡和账本。</p><input id="link" readonly>'+btn('复制邀请链接','copyLink()'));$('link').value=location.href.split('#')[0]+'#tour='+s.theme+s.hat+s.build.join('')+Number(s.night)}
 async function copyLink(){let a=$('link');a.select();try{await navigator.clipboard.writeText(a.value);$('body').querySelector('button').textContent='已复制，发给朋友吧'}catch{$('body').querySelector('button').textContent='链接已选中，请手动复制'}}
+
+
