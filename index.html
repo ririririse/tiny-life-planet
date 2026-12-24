@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一颗小公司 · 人生有限责任公司</title>
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="和仓鼠糯米一起经营 3D 星球，在情绪急救箱练习表达，在细胞食堂搭配营养，去前额叶小径挑战记忆与注意力。"><title>好好星球 · 经营一颗星球，练习照顾自己</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#353856;font:15px/1.5 "Microsoft YaHei",sans-serif;background:#e9e5ff}button,input,select{font:inherit;border:0;border-radius:15px;color:inherit;padding:10px 15px;background:#f0eef9}button{cursor:pointer;font-weight:700;transition:transform .18s}button:hover{transform:translateY(-2px);filter:brightness(1.04)}button:active{transform:scale(.96)}button:disabled{opacity:.54;cursor:default;transform:none}button:focus-visible{outline:3px solid orange}
 main{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) clamp(370px,31%,480px)}
@@ -18,13 +18,14 @@ dialog{border:none;padding:24px;color:inherit;border-radius:25px;background:#fff
 @media(max-width:830px){main{display:block}#space{height:56svh;min-height:355px;position:relative}header{padding:12px 14px}header h1{font-size:19px}header small{font-size:8px}header button{font-size:12px;padding:8px}#tag{top:70px;left:10px;font-size:11px;padding:6px 10px}#speech{font-size:12px;padding:9px 13px;bottom:26px}#tools{bottom:66px;right:10px;gap:5px}#tools button{width:32px;height:32px;font-size:16px}#tip{font-size:10px;bottom:4px}aside{min-height:0}#stats{margin:12px 0}.stat{padding:8px 12px}.stat b{font-size:19px}#day{margin-bottom:10px}}
 nav button:last-child{order:-1}.letter{background:linear-gradient(115deg,#ffe5dc,#fff3d5);color:#804951;border-radius:20px;padding:18px;margin:16px 0;line-height:1.8;overflow-wrap:anywhere}.chip{margin:6px}textarea{width:100%;height:100px;padding:14px;border:1px solid #dac8ec;border-radius:14px;font:inherit}dialog{max-height:90dvh;overflow:auto}#body .full{margin-top:9px}</style></head><body><main>
 <div id="space"><canvas id="sky" aria-label="可旋转的仓鼠星球"></canvas>
-<header><div><h1>一颗小公司</h1><small>TINY PLANET  /  LIFE INC.</small></div><div><button id="night">☾ 夜景</button> <button id="photo">▣ 明信片</button></div></header>
+<header><div><h1>好好星球</h1><small>经营一颗星球，练习照顾自己</small></div><div><button id="night">☾ 夜景</button> <button id="photo">▣ 明信片</button></div></header>
 <div class="glass" id="tag"></div><div id="tools"><button id="plus" title="放大">＋</button><button id="minus" title="缩小">−</button><button id="home" title="回到正面">⌂</button><button id="spin" title="环游星球">↻</button></div>
 <div id="speech"></div><div id="tip">拖动旋转 · 滚轮缩放 · 点点仓鼠和金色星星</div></div>
 <aside><div class="row"><div><small id="date"></small><div class="logo" id="name"></div></div><div class="coin" id="cash"></div></div>
 <div id="stats"></div><div id="day"></div><nav id="nav"></nav><div id="view"></div><footer><span id="save">仅保存在本机浏览器</span><div><button id="guide">玩法</button> <button id="settings">公司设置</button></div></footer></aside></main>
 <dialog id="pop"><div class="row"><h2 id="pt"></h2><button id="close">✕</button></div><div id="body"></div></dialog><div id="toast" role="status" hidden></div>
 <script src="three.min.js"></script><script src="game.js?v=planet42"></script><script src="care.js?v=planet42"></script><script src="world.js?v=planet42"></script></body></html>
+
 
 
 
