@@ -15,7 +15,7 @@ function toast(t){$('toast').hidden=false;$('toast').textContent=t;clearTimeout(
 function say(t){$('speech').textContent=t;clearTimeout(tipTimer);tipTimer=setTimeout(mood,5500)}
 function mood(){$('speech').textContent=s.power<20?'糯米：老板，我的电量比手机还低了。':s.joy<40?'糯米：今天想要一场带薪野餐。':s.night?'糯米：星星也该下班啦。':'糯米：老板，今天也给自己发点工资吧！'}
 function update(m=0,p=0,j=0,k=0){s.coins+=m;s.earned+=Math.max(0,m);s.spent+=Math.max(0,-m);s.power=clamp(s.power+p);s.joy=clamp(s.joy+j);s.skill=clamp(s.skill+k)}
-function modal(t,html){$('pt').textContent=t;$('body').innerHTML=html;if(!$('pop').open)$('pop').showModal()}
+function modal(t,html){$('pt').textContent=t;$('body').innerHTML=html;if(!$('pop').open)$('pop').showModal();$('pop').scrollTop=0}
 const closePop=()=>$('pop').close()
 $('close').onclick=closePop
 const btn=(t,fn,cls='purple full',off=false)=>'<button class="'+cls+'" onclick="'+fn+'" '+(off?'disabled':'')+'>'+t+'</button>'
@@ -62,5 +62,6 @@ modal('星球性格测试','<form id="quiz"><p>空闲的一小时，你想做什
 $('quiz').onsubmit=e=>{e.preventDefault();let a=e.target;s.theme=a[0].selectedIndex;s.hat=a[1].selectedIndex;s.night=!!a[2].selectedIndex;render();closePop();$('home').click();$('space').scrollIntoView();say(['自然派','甜心派','观星派'][s.theme]+' · '+themes[s.theme]+'，糯米已换好工服！')}}
 function sharePlanet(){modal('星际邀请函','<p>朋友能看到配色、装扮、昼夜与建筑，并在副本里试玩。不会分享你的公司名、打卡和账本。</p><input id="link" readonly>'+btn('复制邀请链接','copyLink()'));$('link').value=location.href.split('#')[0]+'#tour='+s.theme+s.hat+s.build.join('')+Number(s.night)}
 async function copyLink(){let a=$('link');a.select();try{await navigator.clipboard.writeText(a.value);$('body').querySelector('button').textContent='已复制，发给朋友吧'}catch{$('body').querySelector('button').textContent='链接已选中，请手动复制'}}
+
 
 

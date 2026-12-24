@@ -106,7 +106,7 @@ function moveStar(){gameStar.position.set((rand()-.5)*span*w/h*.66,(rand()-.5)*s
 play=()=>{if(s.played||locked)return;locked=true;s.played=true;score=0;deadline=performance.now()+12000;auto=false;scale(1);$('space').scrollIntoView();$('space').classList.add('play');stars.forEach(a=>a.visible=a===gameStar);gameStar.scale.setScalar(.34);moveStar();render();say('点金星！每颗可赚 4 币。')}
 function endPlay(){locked=false;s.best=Math.max(s.best,score);update(score*4);stars.forEach(a=>a.visible=true);gameStar.scale.setScalar(.2);$('space').classList.remove('play');render();say('捕获 '+score+' 颗星星，到账 '+score*4+' 币！')}
 let last=0
-function frame(ms){requestAnimationFrame(frame);if(ms-last<32)return;let dt=Math.min(60,ms-last);last=ms;let t=ms*.001;pals.forEach((m,i)=>{m.position.y=.84+.045*Math.sin(t*3+i);let g=care();m.scale.setScalar(1+.12*[+g.mail,g.food.length,Math.min(3,g.roads.reduce((a,b)=>a+b,0))][i])});if(auto)ty+=dt*.0004;yaw+=(ty-yaw)*.14;pitch+=(tp-pitch)*.14;globe.rotation.set(pitch,yaw,0,'XYZ');globe.position.y=-.37+.052*Math.sin(t*1.4)
+function frame(ms){requestAnimationFrame(frame);if(ms-last<32)return;let dt=Math.min(60,ms-last);last=ms;let t=ms*.001;pals.forEach((m,i)=>{m.position.y=.84+.045*Math.sin(t*3+i);let g=care();m.scale.setScalar(1+.12*[+g.mail,Math.min(3,g.food.length),Math.min(3,g.roads.reduce((a,b)=>a+b,0))][i])});if(auto)ty+=dt*.0004;yaw+=(ty-yaw)*.14;pitch+=(tp-pitch)*.14;globe.rotation.set(pitch,yaw,0,'XYZ');globe.position.y=-.37+.052*Math.sin(t*1.4)
 body.scale.y=1.09+Math.sin(t*3)*.024;body.rotation.z=.045*Math.sin(t*2);body.position.y=.035*Math.sin(t*2);body.position.z=ms-jump<600&&jump?.24*Math.sin((ms-jump)*pi/600):0
 clouds.forEach((g,i)=>{let a=t*.056+tau*i/7;g.position.set(Math.sin(a)*3.91,Math.cos(a)*2.83-.4,-1.75+Math.sin(a)*.4)})
 if(wheels[0])wheels[0].rotation.z=t*.38
@@ -115,4 +115,5 @@ if(!locked)stars.forEach((m,i)=>{let a=.16+i*tau/6+t*.075;m.position.set(3.49*Ma
 renderer.render(scene,camera)}
 photo=()=>{let a=document.createElement('canvas');a.width=1200;a.height=1400;let c=a.getContext('2d'),g=c.createLinearGradient(0,0,0,1400);g.addColorStop(0,s.night?'#24214e':'#8588da');g.addColorStop(1,'#decaf8');c.fillStyle=g;c.fillRect(0,0,1200,1400);let r=Math.min(canvas.width,canvas.height);c.drawImage(canvas,(canvas.width-r)/2,(canvas.height-r)/2,r,r,0,53,1200,1200);c.textAlign='center';c.fillStyle='white';c.font='bold 53px Microsoft YaHei';c.fillText(s.name,600,94,1080);c.fillStyle='#3e3563';c.font='bold 40px Microsoft YaHei';c.fillText('第 '+s.day+' 天   ✦   '+themes[s.theme]+'   /   Lv.'+level()+'   /   '+s.coins+' 星币',600,1280);c.font='25px sans-serif';c.fillText('TINY PLANET    •    人生有限责任公司',600,1350);let link=document.createElement('a');link.href=a.toDataURL();link.download='一颗小公司.png';link.click()}
 render();mood();frame(50)
+
 
